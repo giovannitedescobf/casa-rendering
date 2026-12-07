@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "mods-claude-video": { "source": { "source": "github", "repo": "giovannitedescobf/mod" } }
+  },
+  "enabledPlugins": {
+    "compact@mods-claude-video": true,
+    "avanzamento@mods-claude-video": true,
+    "where-am-i@mods-claude-video": true,
+    "effort-optimizer@mods-claude-video": true,
+    "reflect@mods-claude-video": true,
+    "mods@mods-claude-video": true
+  }
+}
