@@ -698,7 +698,7 @@ const out = process.argv[2] || path.join(__dirname, 'scene.json');
     defGroup(id, `Pavimento HUS Milano ${label} (20 x 20)`, 'Finiture', 'pavimento', { fixed: true });
     // Geometric 14: the tile is half a circle on each side, so every second tile is turned 180 degrees (checkerboard, from the
     // user's effect photo) to close the circles; Mediterranean 38: every second tile is turned 90 degrees (checkerboard). Both
-    // textures are 2 x 2 sheets (40 x 40) with the turns drawn in. Mediterranean 87 is recoloured (white, taupe and rust rosso ruggine, user). Frame groups: see below.
+    // textures are 2 x 2 sheets (40 x 40) with the turns drawn in. Mediterranean 87 is recoloured (white, rust and taupe (user, swapped once)). Frame groups: see below.
     const two = id.endsWith('geometric-14') || id.endsWith('mediterranean-38'), sz = two ? 40 : 20;
     kit.compose({ g: id, url: `textures/${img}.webp`, w: sz, h: sz, t: 0.9, k: 1, gap: 0.2, def: 'full', surf: FLOOR });
   }
@@ -708,7 +708,7 @@ const out = process.argv[2] || path.join(__dirname, 'scene.json');
   for (const [id, label, pat, sz, frameTex] of [
     ['pavimento-hus-mediterranean-38-cornice', 'Mediterranean 38 con cornice tortora', 'hus-mediterranean-38', 40, 'hus-tortora-scuro'],
     ['pavimento-hus-geometric-14-cornice', 'Geometric 14 con cornice arancio', 'hus-geometric-14', 40, 'hus-arancio'],
-    ['pavimento-hus-mediterranean-87-cornice', 'Mediterranean 87 con cornice ruggine', 'hus-mediterranean-87', 20, 'hus-ruggine']]) {
+    ['pavimento-hus-mediterranean-87-cornice', 'Mediterranean 87 con cornice tortora', 'hus-mediterranean-87', 20, 'hus-tortora-87']]) {
     const FR = 20, d = ROOMS.ingresso.d, sw = ROOMS.soggiorno.w, h = YS1 - YI0;
     defGroup(id, `Pavimento HUS Milano ${label} (20 x 20)`, 'Finiture', 'pavimento', { fixed: true });
     kit.compose({ g: id, url: `textures/${pat}.webp`, w: sz, h: sz, t: 0.9, k: 1, gap: 0.2, def: 'full',
