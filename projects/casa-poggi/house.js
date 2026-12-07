@@ -694,7 +694,7 @@ const out = process.argv[2] || path.join(__dirname, 'scene.json');
   }
   // HUS Milano cement tiles 20 x 20 (user: reproduce the pattern as it is, regular lay, no random turns); textures = the single-tile
   // photos supplied by the user, so the pattern repeats as in their effect photo.
-  for (const [id, label, img] of [['pavimento-hus-mediterranean-87', 'Mediterranean 87', 'hus-mediterranean-87'], ['pavimento-hus-geometric-14', 'Geometric 14', 'hus-geometric-14'], ['pavimento-hus-mediterranean-38', 'Mediterranean 38', 'hus-mediterranean-38']]) {
+  for (const [id, label, img] of [['pavimento-hus-mediterranean-87', 'Mediterranean 87', 'hus-mediterranean-87-v2'], ['pavimento-hus-geometric-14', 'Geometric 14', 'hus-geometric-14'], ['pavimento-hus-mediterranean-38', 'Mediterranean 38', 'hus-mediterranean-38']]) {
     defGroup(id, `Pavimento HUS Milano ${label} (20 x 20)`, 'Finiture', 'pavimento', { fixed: true });
     // Geometric 14: the tile is half a circle on each side, so every second tile is turned 180 degrees (checkerboard, from the
     // user's effect photo) to close the circles; Mediterranean 38: every second tile is turned 90 degrees (checkerboard). Both
@@ -708,7 +708,7 @@ const out = process.argv[2] || path.join(__dirname, 'scene.json');
   for (const [id, label, pat, sz, frameTex] of [
     ['pavimento-hus-mediterranean-38-cornice', 'Mediterranean 38 con cornice tortora', 'hus-mediterranean-38', 40, 'hus-tortora-scuro'],
     ['pavimento-hus-geometric-14-cornice', 'Geometric 14 con cornice arancio', 'hus-geometric-14', 40, 'hus-arancio'],
-    ['pavimento-hus-mediterranean-87-cornice', 'Mediterranean 87 con cornice tortora', 'hus-mediterranean-87', 20, 'hus-tortora-87']]) {
+    ['pavimento-hus-mediterranean-87-cornice', 'Mediterranean 87 con cornice tortora', 'hus-mediterranean-87-v2', 20, 'hus-tortora-87']]) {
     const FR = 20, d = ROOMS.ingresso.d, sw = ROOMS.soggiorno.w, h = YS1 - YI0;
     defGroup(id, `Pavimento HUS Milano ${label} (20 x 20)`, 'Finiture', 'pavimento', { fixed: true });
     kit.compose({ g: id, url: `textures/${pat}.webp`, w: sz, h: sz, t: 0.9, k: 1, gap: 0.2, def: 'full',
