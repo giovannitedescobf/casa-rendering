@@ -745,6 +745,13 @@ const out = process.argv[2] || path.join(__dirname, 'scene.json');
   for (const [id, label, img] of [['rivestimento-grace-rosa', 'fuga rosa', 'grace-o-bianco-rosa'], ['rivestimento-grace-ottanio', 'fuga ottanio', 'grace-o-bianco-ottanio']]) {
     defGroup(id, `Rivestimento bagno WOW Design Grace O bianco opaco, ${label} (7,5 x 30)`, 'Finiture', null, { fixed: true });
     kit.compose({ g: id, url: `textures/${img}.webp`, w: 15, h: 30, t: 0.9, k: 1, gloss: 0, def: 'empty', surf: BW });
+  }
+  // Ceramica Rondine Ludo Nova 3D, 60 x 120 rectified, 8.2 mm (maker's page), stripes laid vertically. cipria e terra: the maker's
+  // full-tile photo supplied by the user; avorio e giada and bianco e blu: the same tile recoloured (dark / light stripe colours
+  // measured on the maker's swatches). Finish (matt) and the 3D relief depth are estimates.
+  for (const [id, label, img] of [['rivestimento-ludo-cipria-terra', 'cipria e terra', 'cipria-terra'], ['rivestimento-ludo-avorio-giada', 'avorio e giada', 'avorio-giada'], ['rivestimento-ludo-bianco-blu', 'bianco e blu', 'bianco-blu']]) {
+    defGroup(id, `Rivestimento bagno Ceramica Rondine Ludo Nova 3D ${label} (60 x 120)`, 'Finiture', null, { fixed: true });
+    kit.compose({ g: id, url: `textures/rondine-ludo-${img}.webp`, w: 60, h: 120, t: 0.82, k: 1, gloss: 0, def: 'empty', surf: BW });
   } }
 // ---------- surface finish for the realistic look: "ro" = roughness, 0 polished .. 1 matte (the viewer's default is 0.85) ----------
 // one rule per material, the first match wins; metals ("mt") and glass keep their own values   all values estimate
@@ -791,7 +798,7 @@ const out = process.argv[2] || path.join(__dirname, 'scene.json');
     'libreria': [S, 'Arredi'], 'sedie-ilan': [S, 'Tavoli'], 'lampada-terra': [S, 'Luci'], 'gatto': [S, 'Animali'],
     'porte': [IC, 'Porte'], 'armadio': [IC, 'Arredi'],
     'gabbia-cucina': [CU, 'Pareti e vetrate'], 'porta-cucina': [CU, 'Porte'],
-    'porta-bagno': [B, 'Porte'], 'rivestimento-rombini': [B, 'Rivestimenti'], 'rivestimento-punto': [B, 'Rivestimenti'], 'rivestimento-pico': [B, 'Rivestimenti'], 'rivestimento-pulse': [B, 'Rivestimenti'], 'rivestimento-reed': [B, 'Rivestimenti'], 'rivestimento-blunotte': [B, 'Rivestimenti'], 'rivestimento-laguna': [B, 'Rivestimenti'], 'rivestimento-grace-rosa': [B, 'Rivestimenti'], 'rivestimento-grace-ottanio': [B, 'Rivestimenti'],
+    'porta-bagno': [B, 'Porte'], 'rivestimento-rombini': [B, 'Rivestimenti'], 'rivestimento-punto': [B, 'Rivestimenti'], 'rivestimento-pico': [B, 'Rivestimenti'], 'rivestimento-pulse': [B, 'Rivestimenti'], 'rivestimento-reed': [B, 'Rivestimenti'], 'rivestimento-blunotte': [B, 'Rivestimenti'], 'rivestimento-laguna': [B, 'Rivestimenti'], 'rivestimento-grace-rosa': [B, 'Rivestimenti'], 'rivestimento-grace-ottanio': [B, 'Rivestimenti'], 'rivestimento-ludo-cipria-terra': [B, 'Rivestimenti'], 'rivestimento-ludo-avorio-giada': [B, 'Rivestimenti'], 'rivestimento-ludo-bianco-blu': [B, 'Rivestimenti'],
     'porta-camera': [CA, 'Porte'], 'split-camera': [CA, 'Impianti'],
     'condizionatore': [BA, 'Impianti'],
     'pittura': [TC, 'Pareti'], 'battiscopa': [TC, 'Finiture'], 'infissi': [TC, 'Infissi'],
