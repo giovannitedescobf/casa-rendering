@@ -691,6 +691,15 @@ const out = process.argv[2] || path.join(__dirname, 'scene.json');
   for (const [id, label, img] of [['pavimento-san-giuliano', '208 San Giuliano', 'san-giuliano'], ['pavimento-verde-de-lumi', "213 Verde de' Lumi", 'verde-de-lumi'], ['pavimento-arcobaleno', '212 Arcobaleno', 'arcobaleno']]) {
     defGroup(id, `Pavimento Grandinetti ${label} (60 x 60)`, 'Finiture', 'pavimento', { fixed: true });
     kit.compose({ g: id, url: `textures/grandinetti-${img}.webp`, w: 60, h: 60, t: 0.3, k: 1, rot: 1, gap: 0.1, def: 'full', surf: FLOOR });
+  }
+  // HUS Milano cement tiles 20 x 20 (user: reproduce the pattern as it is, regular lay, no random turns); textures = the single-tile
+  // photos supplied by the user, so the pattern repeats as in their effect photo.
+  for (const [id, label, img] of [['pavimento-hus-mediterranean-87', 'Mediterranean 87', 'hus-mediterranean-87'], ['pavimento-hus-geometric-14', 'Geometric 14', 'hus-geometric-14']]) {
+    defGroup(id, `Pavimento HUS Milano ${label} (20 x 20)`, 'Finiture', 'pavimento', { fixed: true });
+    // Geometric 14: the tile is half a circle on each side, so every second tile is turned 180 degrees (checkerboard, from the
+    // user's effect photo) to close the circles: the texture is a 2 x 2 sheet (40 x 40) with the turns drawn in.
+    const two = id.endsWith('geometric-14'), sz = two ? 40 : 20;
+    kit.compose({ g: id, url: `textures/${img}.webp`, w: sz, h: sz, t: 0.9, k: 1, gap: 0.2, def: 'full', surf: FLOOR });
   } }
 // Bathroom wall tiles (Mutina, Ronan & Erwan Bouroullec; sizes from mutina.it): laid sheet by sheet, walls of the bagno only,
 // nothing laid by default (the user composes them). Rombini Triangle Large Vert: 3 strips 6 x 31.5 on a 18.6 x 31.5 sheet,
@@ -715,7 +724,13 @@ const out = process.argv[2] || path.join(__dirname, 'scene.json');
   defGroup('rivestimento-blunotte', 'Rivestimento bagno Florim Sensicolore Blunotte Onda 2 (5,7 x 23,2)', 'Finiture', null, { fixed: true });
   kit.compose({ g: 'rivestimento-blunotte', url: 'textures/florim-onda-blunotte.webp', w: 5.7, h: 23.2, t: 0.9, k: 10, gloss: 1, def: 'empty', surf: BW });
   defGroup('rivestimento-laguna', 'Rivestimento bagno Florim Sensicolore Laguna Onda 2 (5,7 x 23,2)', 'Finiture', null, { fixed: true });
-  kit.compose({ g: 'rivestimento-laguna', url: 'textures/florim-onda-laguna.webp', w: 5.7, h: 23.2, t: 0.9, k: 10, gloss: 1, def: 'empty', surf: BW }); }
+  kit.compose({ g: 'rivestimento-laguna', url: 'textures/florim-onda-laguna.webp', w: 5.7, h: 23.2, t: 0.9, k: 10, gloss: 1, def: 'empty', surf: BW });
+  // WOW Design Grace O, white matt (ref. 124915), 7.5 x 30 rounded-end tiles laid upright; the grout colour is sampled from the
+  // maker's Blush / Teal tiles. Texture = 2 tiles (15 x 30) drawn from the product shape, thickness estimate.
+  for (const [id, label, img] of [['rivestimento-grace-rosa', 'fuga rosa', 'grace-o-bianco-rosa'], ['rivestimento-grace-ottanio', 'fuga ottanio', 'grace-o-bianco-ottanio']]) {
+    defGroup(id, `Rivestimento bagno WOW Design Grace O bianco opaco, ${label} (7,5 x 30)`, 'Finiture', null, { fixed: true });
+    kit.compose({ g: id, url: `textures/${img}.webp`, w: 15, h: 30, t: 0.9, k: 1, gloss: 0, def: 'empty', surf: BW });
+  } }
 // ---------- surface finish for the realistic look: "ro" = roughness, 0 polished .. 1 matte (the viewer's default is 0.85) ----------
 // one rule per material, the first match wins; metals ("mt") and glass keep their own values   all values estimate
 { const FINISH = [
@@ -756,12 +771,12 @@ const out = process.argv[2] || path.join(__dirname, 'scene.json');
 { const S = 'Soggiorno', IC = 'Ingresso / corridoio', SC = 'Soggiorno + corridoio', B = 'Bagno', CA = 'Camera', CU = 'Cucina', BA = 'Balconi', TC = 'Tutta la casa';
   const PLACE = {
     'pavimento-terrazzo': [SC, 'Pavimenti'], 'pavimento-marazzi': [SC, 'Pavimenti'], 'pavimento-crogiolo': [SC, 'Pavimenti'],
-    'pavimento-san-giuliano': [SC, 'Pavimenti'], 'pavimento-verde-de-lumi': [SC, 'Pavimenti'], 'pavimento-arcobaleno': [SC, 'Pavimenti'],
+    'pavimento-san-giuliano': [SC, 'Pavimenti'], 'pavimento-verde-de-lumi': [SC, 'Pavimenti'], 'pavimento-arcobaleno': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-87': [SC, 'Pavimenti'], 'pavimento-hus-geometric-14': [SC, 'Pavimenti'],
     'credenza-zoom': [S, 'Arredi'], 'divano-soderhamn': [S, 'Divani'], 'divano-soderhamn-giallo': [S, 'Divani'], 'divano-redoute': [S, 'Divani'], 'divano-redoute-aperto': [S, 'Divani'], 'divano-redoute-cannella': [S, 'Divani'], 'divano-redoute-cannella-aperto': [S, 'Divani'],
     'libreria': [S, 'Arredi'], 'sedie-ilan': [S, 'Tavoli'], 'lampada-terra': [S, 'Luci'], 'gatto': [S, 'Animali'],
     'porte': [IC, 'Porte'], 'armadio': [IC, 'Arredi'],
     'gabbia-cucina': [CU, 'Pareti e vetrate'], 'porta-cucina': [CU, 'Porte'],
-    'porta-bagno': [B, 'Porte'], 'rivestimento-rombini': [B, 'Rivestimenti'], 'rivestimento-punto': [B, 'Rivestimenti'], 'rivestimento-pico': [B, 'Rivestimenti'], 'rivestimento-pulse': [B, 'Rivestimenti'], 'rivestimento-reed': [B, 'Rivestimenti'], 'rivestimento-blunotte': [B, 'Rivestimenti'], 'rivestimento-laguna': [B, 'Rivestimenti'],
+    'porta-bagno': [B, 'Porte'], 'rivestimento-rombini': [B, 'Rivestimenti'], 'rivestimento-punto': [B, 'Rivestimenti'], 'rivestimento-pico': [B, 'Rivestimenti'], 'rivestimento-pulse': [B, 'Rivestimenti'], 'rivestimento-reed': [B, 'Rivestimenti'], 'rivestimento-blunotte': [B, 'Rivestimenti'], 'rivestimento-laguna': [B, 'Rivestimenti'], 'rivestimento-grace-rosa': [B, 'Rivestimenti'], 'rivestimento-grace-ottanio': [B, 'Rivestimenti'],
     'porta-camera': [CA, 'Porte'], 'split-camera': [CA, 'Impianti'],
     'condizionatore': [BA, 'Impianti'],
     'pittura': [TC, 'Pareti'], 'battiscopa': [TC, 'Finiture'], 'infissi': [TC, 'Infissi'],
