@@ -698,19 +698,23 @@ const out = process.argv[2] || path.join(__dirname, 'scene.json');
     defGroup(id, `Pavimento HUS Milano ${label} (20 x 20)`, 'Finiture', 'pavimento', { fixed: true });
     // Geometric 14: the tile is half a circle on each side, so every second tile is turned 180 degrees (checkerboard, from the
     // user's effect photo) to close the circles; Mediterranean 38: every second tile is turned 90 degrees (checkerboard). Both
-    // textures are 2 x 2 sheets (40 x 40) with the turns drawn in. Mediterranean 87 is recoloured (taupe / terracotta, user).
+    // textures are 2 x 2 sheets (40 x 40) with the turns drawn in. Mediterranean 87 is recoloured (cream base like the Marazzi, taupe / terracotta, user). Frame groups: see below.
     const two = id.endsWith('geometric-14') || id.endsWith('mediterranean-38'), sz = two ? 40 : 20;
     kit.compose({ g: id, url: `textures/${img}.webp`, w: sz, h: sz, t: 0.9, k: 1, gap: 0.2, def: 'full', surf: FLOOR });
   }
   // Mediterranean 38 with a frame (user: an option next to the plain floor): one row of plain 20 x 20 tiles in the dark taupe of the
   // pattern all along the walls of soggiorno + corridoio, the pattern laid inside it (starts after the frame, so it may be cut at the
   // far ends). Two compose specs of one group (pattern + frame), surfaces = inner field and 6 strips of the ring.
-  { const id = 'pavimento-hus-mediterranean-38-cornice', FR = 20, d = ROOMS.ingresso.d, sw = ROOMS.soggiorno.w, h = YS1 - YI0;
-    defGroup(id, 'Pavimento HUS Milano Mediterranean 38 (20 x 20) con cornice tortora', 'Finiture', 'pavimento', { fixed: true });
-    kit.compose({ g: id, url: 'textures/hus-mediterranean-38.webp', w: 40, h: 40, t: 0.9, k: 1, gap: 0.2, def: 'full',
+  for (const [id, label, pat, sz, frameTex] of [
+    ['pavimento-hus-mediterranean-38-cornice', 'Mediterranean 38 con cornice tortora', 'hus-mediterranean-38', 40, 'hus-tortora-scuro'],
+    ['pavimento-hus-geometric-14-cornice', 'Geometric 14 con cornice arancio', 'hus-geometric-14', 40, 'hus-arancio'],
+    ['pavimento-hus-mediterranean-87-cornice', 'Mediterranean 87 con cornice tortora', 'hus-mediterranean-87', 20, 'hus-tortora-chiaro']]) {
+    const FR = 20, d = ROOMS.ingresso.d, sw = ROOMS.soggiorno.w, h = YS1 - YI0;
+    defGroup(id, `Pavimento HUS Milano ${label} (20 x 20)`, 'Finiture', 'pavimento', { fixed: true });
+    kit.compose({ g: id, url: `textures/${pat}.webp`, w: sz, h: sz, t: 0.9, k: 1, gap: 0.2, def: 'full',
       surf: [{ id: 'campo', o: [FR, YI0 + FR, 0], poly: [[0, 0], [XR - 2 * FR, 0], [XR - 2 * FR, d - 2 * FR], [sw - 2 * FR, d - 2 * FR], [sw - 2 * FR, h - 2 * FR], [0, h - 2 * FR]] }] });
     const strips = [[0, 0, XR, FR], [XR - FR, FR, XR, d], [sw, d - FR, XR - FR, d], [sw - FR, d - FR, sw, h - FR], [0, h - FR, sw, h], [0, FR, FR, h - FR]];
-    kit.compose({ g: id, url: 'textures/hus-tortora-scuro.webp', w: 20, h: 20, t: 0.9, k: 1, gap: 0.2, def: 'full',
+    kit.compose({ g: id, url: `textures/${frameTex}.webp`, w: 20, h: 20, t: 0.9, k: 1, gap: 0.2, def: 'full',
       surf: strips.map(([x0, y0, x1, y1], i) => ({ id: `cornice-${i + 1}`, o: [x0, YI0 + y0, 0], poly: [[0, 0], [x1 - x0, 0], [x1 - x0, y1 - y0], [0, y1 - y0]] })) }); } }
 // Bathroom wall tiles (Mutina, Ronan & Erwan Bouroullec; sizes from mutina.it): laid sheet by sheet, walls of the bagno only,
 // nothing laid by default (the user composes them). Rombini Triangle Large Vert: 3 strips 6 x 31.5 on a 18.6 x 31.5 sheet,
@@ -782,7 +786,7 @@ const out = process.argv[2] || path.join(__dirname, 'scene.json');
 { const S = 'Soggiorno', IC = 'Ingresso / corridoio', SC = 'Soggiorno + corridoio', B = 'Bagno', CA = 'Camera', CU = 'Cucina', BA = 'Balconi', TC = 'Tutta la casa';
   const PLACE = {
     'pavimento-terrazzo': [SC, 'Pavimenti'], 'pavimento-marazzi': [SC, 'Pavimenti'], 'pavimento-crogiolo': [SC, 'Pavimenti'],
-    'pavimento-san-giuliano': [SC, 'Pavimenti'], 'pavimento-verde-de-lumi': [SC, 'Pavimenti'], 'pavimento-arcobaleno': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-87': [SC, 'Pavimenti'], 'pavimento-hus-geometric-14': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-38': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-38-cornice': [SC, 'Pavimenti'],
+    'pavimento-san-giuliano': [SC, 'Pavimenti'], 'pavimento-verde-de-lumi': [SC, 'Pavimenti'], 'pavimento-arcobaleno': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-87': [SC, 'Pavimenti'], 'pavimento-hus-geometric-14': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-38': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-38-cornice': [SC, 'Pavimenti'], 'pavimento-hus-geometric-14-cornice': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-87-cornice': [SC, 'Pavimenti'],
     'credenza-zoom': [S, 'Arredi'], 'divano-soderhamn': [S, 'Divani'], 'divano-soderhamn-giallo': [S, 'Divani'], 'divano-redoute': [S, 'Divani'], 'divano-redoute-aperto': [S, 'Divani'], 'divano-redoute-cannella': [S, 'Divani'], 'divano-redoute-cannella-aperto': [S, 'Divani'],
     'libreria': [S, 'Arredi'], 'sedie-ilan': [S, 'Tavoli'], 'lampada-terra': [S, 'Luci'], 'gatto': [S, 'Animali'],
     'porte': [IC, 'Porte'], 'armadio': [IC, 'Arredi'],
