@@ -694,11 +694,11 @@ const out = process.argv[2] || path.join(__dirname, 'scene.json');
   }
   // HUS Milano cement tiles 20 x 20 (user: reproduce the pattern as it is, regular lay, no random turns); textures = the single-tile
   // photos supplied by the user, so the pattern repeats as in their effect photo.
-  for (const [id, label, img] of [['pavimento-hus-mediterranean-87', 'Mediterranean 87 (originale)', 'hus-mediterranean-87-orig'], ['pavimento-hus-mediterranean-87-giallo', 'Mediterranean 87 tortora, terracotta e giallo chiaro', 'hus-mediterranean-87-tgg2'], ['pavimento-hus-geometric-14', 'Geometric 14', 'hus-geometric-14'], ['pavimento-hus-mediterranean-38', 'Mediterranean 38', 'hus-mediterranean-38']]) {
+  for (const [id, label, img] of [['pavimento-hus-mediterranean-87', 'Mediterranean 87 (originale)', 'hus-mediterranean-87-orig'], ['pavimento-hus-geometric-14', 'Geometric 14', 'hus-geometric-14'], ['pavimento-hus-mediterranean-38', 'Mediterranean 38', 'hus-mediterranean-38']]) {
     defGroup(id, `Pavimento HUS Milano ${label} (20 x 20)`, 'Finiture', 'pavimento', { fixed: true });
     // Geometric 14: the tile is half a circle on each side, so every second tile is turned 180 degrees (checkerboard, from the
     // user's effect photo) to close the circles; Mediterranean 38: every second tile is turned 90 degrees (checkerboard). Both
-    // textures are 2 x 2 sheets (40 x 40) with the turns drawn in. Mediterranean 87 comes in the original colours and recoloured (dark pink -> taupe, mid pink -> terracotta, light pink -> light yellow; user), each with and without a frame. Frame groups: see below.
+    // textures are 2 x 2 sheets (40 x 40) with the turns drawn in. Mediterranean 87 in the original colours (user's photo), with and without a dark pink frame. Frame groups: see below.
     const two = id.endsWith('geometric-14') || id.endsWith('mediterranean-38'), sz = two ? 40 : 20;
     kit.compose({ g: id, url: `textures/${img}.webp`, w: sz, h: sz, t: 0.9, k: 1, gap: 0.2, def: 'full', surf: FLOOR });
   }
@@ -708,8 +708,7 @@ const out = process.argv[2] || path.join(__dirname, 'scene.json');
   for (const [id, label, pat, sz, frameTex] of [
     ['pavimento-hus-mediterranean-38-cornice', 'Mediterranean 38 con cornice tortora', 'hus-mediterranean-38', 40, 'hus-tortora-scuro'],
     ['pavimento-hus-geometric-14-cornice', 'Geometric 14 con cornice arancio', 'hus-geometric-14', 40, 'hus-arancio-v3'],
-    ['pavimento-hus-mediterranean-87-cornice', 'Mediterranean 87 (originale) con cornice rosa scuro', 'hus-mediterranean-87-orig', 20, 'hus-rosa-scuro'],
-    ['pavimento-hus-mediterranean-87-giallo-cornice', 'Mediterranean 87 tortora, terracotta e giallo chiaro, con cornice tortora', 'hus-mediterranean-87-tgg2', 20, 'hus-tortora-87']]) {
+    ['pavimento-hus-mediterranean-87-cornice', 'Mediterranean 87 (originale) con cornice rosa scuro', 'hus-mediterranean-87-orig', 20, 'hus-rosa-scuro']]) {
     const FR = 20, d = ROOMS.ingresso.d, sw = ROOMS.soggiorno.w, h = YS1 - YI0;
     defGroup(id, `Pavimento HUS Milano ${label} (20 x 20)`, 'Finiture', 'pavimento', { fixed: true });
     kit.compose({ g: id, url: `textures/${pat}.webp`, w: sz, h: sz, t: 0.9, k: 1, gap: 0.2, def: 'full',
@@ -787,7 +786,7 @@ const out = process.argv[2] || path.join(__dirname, 'scene.json');
 { const S = 'Soggiorno', IC = 'Ingresso / corridoio', SC = 'Soggiorno + corridoio', B = 'Bagno', CA = 'Camera', CU = 'Cucina', BA = 'Balconi', TC = 'Tutta la casa';
   const PLACE = {
     'pavimento-terrazzo': [SC, 'Pavimenti'], 'pavimento-marazzi': [SC, 'Pavimenti'], 'pavimento-crogiolo': [SC, 'Pavimenti'],
-    'pavimento-san-giuliano': [SC, 'Pavimenti'], 'pavimento-verde-de-lumi': [SC, 'Pavimenti'], 'pavimento-arcobaleno': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-87': [SC, 'Pavimenti'], 'pavimento-hus-geometric-14': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-38': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-38-cornice': [SC, 'Pavimenti'], 'pavimento-hus-geometric-14-cornice': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-87-cornice': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-87-giallo': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-87-giallo-cornice': [SC, 'Pavimenti'],
+    'pavimento-san-giuliano': [SC, 'Pavimenti'], 'pavimento-verde-de-lumi': [SC, 'Pavimenti'], 'pavimento-arcobaleno': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-87': [SC, 'Pavimenti'], 'pavimento-hus-geometric-14': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-38': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-38-cornice': [SC, 'Pavimenti'], 'pavimento-hus-geometric-14-cornice': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-87-cornice': [SC, 'Pavimenti'],
     'credenza-zoom': [S, 'Arredi'], 'divano-soderhamn': [S, 'Divani'], 'divano-soderhamn-giallo': [S, 'Divani'], 'divano-redoute': [S, 'Divani'], 'divano-redoute-aperto': [S, 'Divani'], 'divano-redoute-cannella': [S, 'Divani'], 'divano-redoute-cannella-aperto': [S, 'Divani'],
     'libreria': [S, 'Arredi'], 'sedie-ilan': [S, 'Tavoli'], 'lampada-terra': [S, 'Luci'], 'gatto': [S, 'Animali'],
     'porte': [IC, 'Porte'], 'armadio': [IC, 'Arredi'],
