@@ -707,7 +707,7 @@ const out = process.argv[2] || path.join(__dirname, 'scene.json');
   // far ends). Two compose specs of one group (pattern + frame), surfaces = inner field and 6 strips of the ring.
   for (const [id, label, pat, sz, frameTex] of [
     ['pavimento-hus-mediterranean-38-cornice', 'Mediterranean 38 con cornice tortora', 'hus-mediterranean-38', 40, 'hus-tortora-scuro'],
-    ['pavimento-hus-geometric-14-cornice', 'Geometric 14 con cornice arancio', 'hus-geometric-14', 40, 'hus-arancio-v2'],
+    ['pavimento-hus-geometric-14-cornice', 'Geometric 14 con cornice arancio', 'hus-geometric-14', 40, 'hus-arancio-v3'],
     ['pavimento-hus-mediterranean-87-cornice', 'Mediterranean 87 con cornice tortora', 'hus-mediterranean-87-v2', 20, 'hus-tortora-87']]) {
     const FR = 20, d = ROOMS.ingresso.d, sw = ROOMS.soggiorno.w, h = YS1 - YI0;
     defGroup(id, `Pavimento HUS Milano ${label} (20 x 20)`, 'Finiture', 'pavimento', { fixed: true });
