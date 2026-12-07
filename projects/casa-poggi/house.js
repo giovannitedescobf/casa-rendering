@@ -694,6 +694,12 @@ const out = process.argv[2] || path.join(__dirname, 'scene.json');
   }
   // HUS Milano cement tiles 20 x 20 (user: reproduce the pattern as it is, regular lay, no random turns); textures = the single-tile
   // photos supplied by the user, so the pattern repeats as in their effect photo.
+  defGroup('pavimento-tessieri-116-25', 'cementina 116/25 Tessieri', 'Finiture', 'pavimento', { fixed: true });   // hexagon 25 cm vertex to vertex (estimate); sheet = 6 x 4 half-steps of the lattice
+  kit.compose({ g: 'pavimento-tessieri-116-25', url: 'textures/tessieri-116-25.webp', w: 75, h: 43.3, t: 0.9, k: 1, gap: 0.2, def: 'full', surf: FLOOR });
+  for (const [id, label] of [['bianco-croci-819', 'Tessieri 718 sfondo bianco croci 819'], ['bianco-croci-814', 'Tessieri 718 sfondo bianco croci 814'], ['819-croci-bianche', 'Tessieri 718 sfondo 819 croci bianche'], ['814-croci-bianche', 'Tessieri 718 sfondo 814 croci bianche']]) {
+    defGroup('pavimento-tessieri-718-' + id, label, 'Finiture', 'pavimento', { fixed: true });   // 20 x 20 cm tile (estimate), sheet = 2 x 2 tiles (the cross pattern repeats every 2 tiles)
+    kit.compose({ g: 'pavimento-tessieri-718-' + id, url: `textures/tessieri-718-${id}.webp`, w: 40, h: 40, t: 0.9, k: 1, gap: 0.2, def: 'full', surf: FLOOR });
+  }
   for (const [id, label, img] of [['pavimento-hus-mediterranean-87', 'Mediterranean 87 (originale)', 'hus-mediterranean-87-orig'], ['pavimento-hus-geometric-14', 'Geometric 14', 'hus-geometric-14'], ['pavimento-hus-mediterranean-38', 'Mediterranean 38', 'hus-mediterranean-38']]) {
     defGroup(id, `Pavimento HUS Milano ${label} (20 x 20)`, 'Finiture', 'pavimento', { fixed: true });
     // Geometric 14: the tile is half a circle on each side, so every second tile is turned 180 degrees (checkerboard, from the
@@ -793,7 +799,7 @@ const out = process.argv[2] || path.join(__dirname, 'scene.json');
 { const S = 'Soggiorno', IC = 'Ingresso / corridoio', SC = 'Soggiorno + corridoio', B = 'Bagno', CA = 'Camera', CU = 'Cucina', BA = 'Balconi', TC = 'Tutta la casa';
   const PLACE = {
     'pavimento-terrazzo': [SC, 'Pavimenti'], 'pavimento-marazzi': [SC, 'Pavimenti'], 'pavimento-crogiolo': [SC, 'Pavimenti'],
-    'pavimento-san-giuliano': [SC, 'Pavimenti'], 'pavimento-verde-de-lumi': [SC, 'Pavimenti'], 'pavimento-arcobaleno': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-87': [SC, 'Pavimenti'], 'pavimento-hus-geometric-14': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-38': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-38-cornice': [SC, 'Pavimenti'], 'pavimento-hus-geometric-14-cornice': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-87-cornice': [SC, 'Pavimenti'],
+    'pavimento-san-giuliano': [SC, 'Pavimenti'], 'pavimento-verde-de-lumi': [SC, 'Pavimenti'], 'pavimento-arcobaleno': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-87': [SC, 'Pavimenti'], 'pavimento-tessieri-116-25': [SC, 'Pavimenti'], 'pavimento-tessieri-718-bianco-croci-819': [SC, 'Pavimenti'], 'pavimento-tessieri-718-bianco-croci-814': [SC, 'Pavimenti'], 'pavimento-tessieri-718-819-croci-bianche': [SC, 'Pavimenti'], 'pavimento-tessieri-718-814-croci-bianche': [SC, 'Pavimenti'], 'pavimento-hus-geometric-14': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-38': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-38-cornice': [SC, 'Pavimenti'], 'pavimento-hus-geometric-14-cornice': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-87-cornice': [SC, 'Pavimenti'],
     'credenza-zoom': [S, 'Arredi'], 'divano-soderhamn': [S, 'Divani'], 'divano-soderhamn-giallo': [S, 'Divani'], 'divano-redoute': [S, 'Divani'], 'divano-redoute-aperto': [S, 'Divani'], 'divano-redoute-cannella': [S, 'Divani'], 'divano-redoute-cannella-aperto': [S, 'Divani'],
     'libreria': [S, 'Arredi'], 'sedie-ilan': [S, 'Tavoli'], 'lampada-terra': [S, 'Luci'], 'gatto': [S, 'Animali'],
     'porte': [IC, 'Porte'], 'armadio': [IC, 'Arredi'],
