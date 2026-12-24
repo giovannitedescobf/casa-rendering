@@ -710,7 +710,7 @@ const out = process.argv[2] || path.join(__dirname, 'scene.json');
   }
   // Geometric 14, checkerboard lay (user photo): two tile types, two colours each (semicircle + ground). Type A: semicircles flat on the top and
   // bottom edges, curves meeting at the centre; type B: the same turned 90 degrees (semicircles left and right). Equal tiles only touch on the diagonal.
-  for (const [id, label, img] of [['posa-terracotta', 'terracotta e rosa', 'hus-geometric-14-posa-terracotta-v2'], ['posa-tortora', 'tortora e ocra (Mediterranean 38)', 'hus-geometric-14-posa-tortora-ocra']]) {
+  for (const [id, label, img] of [['posa-terracotta', 'terracotta e rosa', 'hus-geometric-14-posa-terracotta-v2'], ['posa-tortora', 'ocra e tortora (Mediterranean 38)', 'hus-geometric-14-posa-ocra-tortora']]) {
     defGroup('pavimento-hus-geometric-14-' + id, `Pavimento HUS Milano Geometric 14 a semicerchi alternati, ${label} (20 x 20)`, 'Finiture', 'pavimento', { fixed: true });
     kit.compose({ g: 'pavimento-hus-geometric-14-' + id, url: `textures/${img}.webp`, w: 40, h: 40, t: 0.9, k: 1, gap: 0.2, def: 'full', surf: FLOOR });
   }
