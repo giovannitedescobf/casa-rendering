@@ -708,6 +708,12 @@ const out = process.argv[2] || path.join(__dirname, 'scene.json');
     const two = id.endsWith('geometric-14') || id.endsWith('mediterranean-38'), sz = two ? 40 : 20;
     kit.compose({ g: id, url: `textures/${img}.webp`, w: sz, h: sz, t: 0.9, k: 1, gap: 0.2, def: 'full', surf: FLOOR });
   }
+  // Geometric 14, checkerboard lay (user photo): two tile types, two colours each (semicircle + ground). Type A: semicircles flat on the top and
+  // bottom edges, curves meeting at the centre; type B: the same turned 90 degrees (semicircles left and right). Equal tiles only touch on the diagonal.
+  for (const [id, label, img] of [['posa-terracotta', 'terracotta e rosa', 'hus-geometric-14-posa-terracotta'], ['posa-verde', 'verde e ocra', 'hus-geometric-14-posa-verde']]) {
+    defGroup('pavimento-hus-geometric-14-' + id, `Pavimento HUS Milano Geometric 14 a semicerchi alternati, ${label} (20 x 20)`, 'Finiture', 'pavimento', { fixed: true });
+    kit.compose({ g: 'pavimento-hus-geometric-14-' + id, url: `textures/${img}.webp`, w: 40, h: 40, t: 0.9, k: 1, gap: 0.2, def: 'full', surf: FLOOR });
+  }
   // Mediterranean 38 with a frame (user: an option next to the plain floor): one row of plain 20 x 20 tiles in the dark taupe of the
   // pattern all along the walls of soggiorno + corridoio, the pattern laid inside it (starts after the frame, so it may be cut at the
   // far ends). Two compose specs of one group (pattern + frame), surfaces = inner field and 6 strips of the ring.
@@ -799,7 +805,7 @@ const out = process.argv[2] || path.join(__dirname, 'scene.json');
 { const S = 'Soggiorno', IC = 'Ingresso / corridoio', SC = 'Soggiorno + corridoio', B = 'Bagno', CA = 'Camera', CU = 'Cucina', BA = 'Balconi', TC = 'Tutta la casa';
   const PLACE = {
     'pavimento-terrazzo': [SC, 'Pavimenti'], 'pavimento-marazzi': [SC, 'Pavimenti'], 'pavimento-crogiolo': [SC, 'Pavimenti'],
-    'pavimento-san-giuliano': [SC, 'Pavimenti'], 'pavimento-verde-de-lumi': [SC, 'Pavimenti'], 'pavimento-arcobaleno': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-87': [SC, 'Pavimenti'], 'pavimento-tessieri-116-25': [SC, 'Pavimenti'], 'pavimento-tessieri-718-bianco-croci-819': [SC, 'Pavimenti'], 'pavimento-tessieri-718-bianco-croci-814': [SC, 'Pavimenti'], 'pavimento-tessieri-718-819-croci-bianche': [SC, 'Pavimenti'], 'pavimento-tessieri-718-814-croci-bianche': [SC, 'Pavimenti'], 'pavimento-hus-geometric-14': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-38': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-38-cornice': [SC, 'Pavimenti'], 'pavimento-hus-geometric-14-cornice': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-87-cornice': [SC, 'Pavimenti'],
+    'pavimento-san-giuliano': [SC, 'Pavimenti'], 'pavimento-verde-de-lumi': [SC, 'Pavimenti'], 'pavimento-arcobaleno': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-87': [SC, 'Pavimenti'], 'pavimento-tessieri-116-25': [SC, 'Pavimenti'], 'pavimento-tessieri-718-bianco-croci-819': [SC, 'Pavimenti'], 'pavimento-tessieri-718-bianco-croci-814': [SC, 'Pavimenti'], 'pavimento-tessieri-718-819-croci-bianche': [SC, 'Pavimenti'], 'pavimento-tessieri-718-814-croci-bianche': [SC, 'Pavimenti'], 'pavimento-hus-geometric-14': [SC, 'Pavimenti'], 'pavimento-hus-geometric-14-posa-terracotta': [SC, 'Pavimenti'], 'pavimento-hus-geometric-14-posa-verde': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-38': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-38-cornice': [SC, 'Pavimenti'], 'pavimento-hus-geometric-14-cornice': [SC, 'Pavimenti'], 'pavimento-hus-mediterranean-87-cornice': [SC, 'Pavimenti'],
     'credenza-zoom': [S, 'Arredi'], 'divano-soderhamn': [S, 'Divani'], 'divano-soderhamn-giallo': [S, 'Divani'], 'divano-redoute': [S, 'Divani'], 'divano-redoute-aperto': [S, 'Divani'], 'divano-redoute-cannella': [S, 'Divani'], 'divano-redoute-cannella-aperto': [S, 'Divani'],
     'libreria': [S, 'Arredi'], 'sedie-ilan': [S, 'Tavoli'], 'lampada-terra': [S, 'Luci'], 'gatto': [S, 'Animali'],
     'porte': [IC, 'Porte'], 'armadio': [IC, 'Arredi'],
